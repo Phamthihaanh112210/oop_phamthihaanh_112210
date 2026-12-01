@@ -1,0 +1,181 @@
+#include <iostream>
+#include <string>
+using namespace std;
+class Hoa_Don;
+class Nguoi_Ban{
+		string hoten;
+		int manguoiban;
+		string diachi;
+		int masothue;
+	public:
+		Nguoi_Ban();
+		void nhap();
+		void in();
+		friend class Hoa_Don;
+};
+Nguoi_Ban::Nguoi_Ban(){
+	hoten =" ";
+	manguoiban = 0;
+	diachi=" ";
+	masothue = 0;
+}
+void Nguoi_Ban::nhap(){
+	cout<<"Nhap vao ho ten: "; cin>> hoten;
+	cout<<"Nhap vao ma nguoi ban: "; cin>> manguoiban;
+	cout<<"Nhap vao dia chi: "; cin>> diachi;
+	cout<<"Nhap vao ma so thue: "; cin>> masothue;
+}
+void Nguoi_Ban::in(){
+	cout<<"Ho ten nguoi ban: "<<hoten;
+	cout<<" Ma so nguoi ban: "<<manguoiban;
+	cout<<" Dia chi nguoi ban: "<<diachi;
+	cout<<" Ma so thue nguoi ban: "<<masothue<<endl;
+}
+class Nguoi_Mua{
+		string hoten;
+		int manguoimua;
+		string diachi;
+		int sdt;
+	public:
+		Nguoi_Mua();
+		void nhap();
+		void in();
+		friend class Hoa_Don;
+};
+Nguoi_Mua::Nguoi_Mua(){
+	hoten =" ";
+	manguoimua = 0;
+	diachi=" ";
+	sdt = 0;
+}
+void Nguoi_Mua::nhap(){
+	cout<<"Nhap vao ho ten: "; cin>> hoten;
+	cout<<"Nhap vao ma nguoi mua: "; cin>> manguoimua;
+	cout<<"Nhap vao dia chi: "; cin>> diachi;
+	cout<<"Nhap vao so dien thoai: "; cin>> sdt;
+}
+void Nguoi_Mua::in(){
+	cout<<"Ho ten nguoi mua: "<<hoten;
+	cout<<" Ma so nguoi mua: "<<manguoimua;
+	cout<<" Dia chi nguoi mua: "<<diachi;
+	cout<<" So dien thoai nguoi mua: "<<sdt<<endl;
+}
+class Mat_Hang{
+		string tenhang;
+		int soluong;
+		string donvitinh;
+		float dongia;
+		
+	public:
+		Mat_Hang();
+		void nhap();
+		void in();
+		float Thanhtien(){
+			return soluong*dongia;
+		}
+		friend class Hoa_Don;
+};
+Mat_Hang::Mat_Hang(){
+	tenhang =" ";
+	soluong = 0;
+	donvitinh=" ";
+	dongia = 0;
+}
+void Mat_Hang::nhap(){
+	cout<<"Nhap vao ten hang:"; cin>> tenhang;
+	cout<<"Nhap vao so luong:"; cin>> soluong;
+	cout<<"Nhap vao dia don vi tinh:"; cin>> donvitinh;
+	cout<<"Nhap vao don gia:"; cin>> dongia;
+}
+void Mat_Hang::in(){
+	cout<<" Ten hang: "<<tenhang;
+	cout<<" So luong hang: "<<soluong;
+	cout<<" Don vi tinh: "<<donvitinh;
+	cout<<" Don gia hang: "<<dongia<<endl;
+}
+class Hoa_Don{
+		Nguoi_Ban x;
+		Nguoi_Mua y;
+		int soloaimh;
+		Mat_Hang*a;
+		
+	public:
+		Hoa_Don();
+		void nhap();
+		void in();
+		float Tongtien();
+		void sxep();
+		int timkiem(string tentim);
+};
+Hoa_Don::Hoa_Don(){
+	soloaimh=0;
+	a=NULL;
+}
+
+void Hoa_Don::sxep(){
+	
+	for(int i=0; i<soloaimh;i++){
+		for(int j=i+1;j<soloaimh;j++){
+			if(a[i].tenhang > a[j].tenhang ){
+				Mat_Hang vt=a[i];
+				a[i]=a[j];
+				a[j]=vt;
+			}
+		}
+	}	
+}
+int Hoa_Don::timkiem(string tentim){
+	for(int i=0; i< soloaimh;i++){
+		if(a[i].tenhang == tentim){
+			return i;
+		}
+	}
+	return -1;
+}
+
+float Hoa_Don::Tongtien(){
+	float tong = 0.0;
+	for(int i=0; i<soloaimh-1; i++){
+		tong += a[i].Thanhtien();
+	}
+	return tong;
+}
+void Hoa_Don::nhap(){
+	cout<<"Nhap thong tin nguoi ban:            \n";
+	x.nhap();
+	cout<<"Nhap thong tin nguoi mua: \n";
+	y.nhap();
+	cout<<"Nhap so loai mat hang: \n" <<soloaimh<<endl;
+	a=new Mat_Hang[soloaimh];
+	for(int i=0;i< soloaimh; i++)
+		a[i].nhap();
+}
+void Hoa_Don::in(){
+	cout<<"Thong tin nguoi ban: \n";
+	x.in();
+	cout<<"Thong tin nguoi mua: \n";
+	y.in();
+	cout<<"So loai mat hang: \n"; cin>>soloaimh;
+	for(int i=0;i< soloaimh; i++)
+		a[i].in();
+	cout<<"Tong tien: \n"<<Tongtien()<< endl;
+}
+int main(){
+	Hoa_Don hd1;
+	hd1.nhap();
+	hd1.sxep();
+	cout<<"Mat hang sau khi sap xep:";
+	hd1.in();
+	string tentim;
+    cout << "Nhap ten mat hang can tim: ";
+    getline(cin >> ws, tentim);
+    int vt = hd1.timkiem(tentim);
+    if (vt != -1) {
+        cout << "Tim thay mat hang '" << tentim << "' o vi tri thu " << vt + 1 << " trong danh sach!\n";
+    } else {
+        cout << "Khong tim thay mat hang '" << tentim << "' trong hoa don!\n";
+    }
+
+	hd1.in();
+	
+}
